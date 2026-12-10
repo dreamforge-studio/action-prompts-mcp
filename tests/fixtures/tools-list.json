@@ -1,0 +1,140 @@
+[
+  {
+    "name": "generate_action_prompts",
+    "description": "把剧本/剧情文本按动作拆镜，生成每镜三版提示词（中文视频版＋英文生成版＋静帧版）与自检表。与 CLI 生成器逐字一致（确定性规则引擎，零外部 API）。",
+    "inputSchema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "mode": {
+          "default": "duanju",
+          "enum": [
+            "duanju",
+            "fight",
+            "daily",
+            "voiceover",
+            "daihuo",
+            "suspense"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "era": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "xianxia",
+            "modern",
+            "urban",
+            "scifi",
+            "republic",
+            "none"
+          ],
+          "title": "Era",
+          "type": "string"
+        },
+        "character": {
+          "default": "shenyan",
+          "enum": [
+            "shenyan",
+            "generic"
+          ],
+          "title": "Character",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object",
+      "title": "generate_action_promptsArguments"
+    },
+    "annotations": {
+      "title": null,
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false
+    }
+  },
+  {
+    "name": "list_modes",
+    "description": "列出 6 种场景模式（质感默认与改写要点）、时代锚选项、人物选项、动词词库规模与自检表。生成前不知道选什么模式时先调这个。",
+    "inputSchema": {
+      "properties": {},
+      "type": "object",
+      "title": "list_modesArguments"
+    },
+    "annotations": {
+      "title": null,
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false
+    }
+  },
+  {
+    "name": "get_sample",
+    "description": "取内置小样《数据入道》冷开场 5 拍的原文与预期结果。把返回的 text 原样传给 generate_action_prompts 可复现小样（短剧模式 8 镜/22 秒、打斗模式 8 镜/21 秒、零须处理项）。",
+    "inputSchema": {
+      "properties": {},
+      "type": "object",
+      "title": "get_sampleArguments"
+    },
+    "annotations": {
+      "title": null,
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false
+    }
+  },
+  {
+    "name": "edit_shot",
+    "description": "对某次出稿单镜改稿（只改指定镜的指定字段，其余镜逐字不动）。run_id 取自 generate_action_prompts 的返回；set 形如 [\"movement=推镜\"]，可改字段 shot/camera/movement/lighting/duration。注意：与 CLI --edit 一致，改后该镜的中文版不带时代锚后缀与承接链、英文版不带台词与时代锚、静帧版不更新。",
+    "inputSchema": {
+      "properties": {
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "shot_id": {
+          "title": "Shot Id",
+          "type": "integer"
+        },
+        "set": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Set",
+          "type": "array"
+        },
+        "character": {
+          "default": "shenyan",
+          "enum": [
+            "shenyan",
+            "generic"
+          ],
+          "title": "Character",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "shot_id",
+        "set"
+      ],
+      "type": "object",
+      "title": "edit_shotArguments"
+    },
+    "annotations": {
+      "title": null,
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false
+    }
+  }
+]

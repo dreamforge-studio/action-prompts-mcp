@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# 本地测试产物（/tmp 下的 CLI 参考输出不进仓库）
+# tests/fixtures/ 是实测返回产物，有意保留进仓库。
+
+# 编辑器 / 系统
+.DS_Store
+*.swp
+*~
+.vscode/
+.idea/

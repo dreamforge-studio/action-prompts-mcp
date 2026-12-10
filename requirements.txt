@@ -1,0 +1,4 @@
+# 动作提示词生成器 MCP 服务依赖
+# 只需官方 MCP Python SDK（Streamable HTTP 服务端）。生成器本身纯标准库，零依赖。
+# 安装：python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+mcp==2.3.0

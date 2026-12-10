@@ -1,0 +1,721 @@
+{
+  "classes": {
+    "dialogue": {
+      "camera": "过肩",
+      "duration": 4,
+      "label": "对话/台词",
+      "lighting": "柔光漫射",
+      "movement": "固定",
+      "shot": "近景"
+    },
+    "env": {
+      "camera": "平拍",
+      "duration": 3,
+      "label": "环境动作",
+      "lighting": "场景主光",
+      "movement": "慢推",
+      "shot": "全景"
+    },
+    "fight": {
+      "camera": "平拍",
+      "duration": 2,
+      "label": "打斗/兵器",
+      "lighting": "冷白光",
+      "movement": "跟拍",
+      "shot": "中景"
+    },
+    "generic": {
+      "camera": "平拍",
+      "duration": 3,
+      "label": "通用动作",
+      "lighting": "场景主光",
+      "movement": "固定",
+      "shot": "中景"
+    },
+    "hand": {
+      "camera": "平拍",
+      "duration": 2,
+      "label": "手部动作",
+      "lighting": "侧逆光",
+      "movement": "固定",
+      "shot": "近景"
+    },
+    "head": {
+      "camera": "平拍",
+      "duration": 3,
+      "label": "头部/表情",
+      "lighting": "伦勃朗光",
+      "movement": "慢推",
+      "shot": "特写"
+    },
+    "move": {
+      "camera": "平拍",
+      "duration": 3,
+      "label": "移动",
+      "lighting": "场景主光",
+      "movement": "跟拍",
+      "shot": "中景"
+    },
+    "spell": {
+      "camera": "低角度",
+      "duration": 3,
+      "label": "法术/异能",
+      "lighting": "体积光",
+      "movement": "升降",
+      "shot": "中景"
+    },
+    "stance": {
+      "camera": "平拍",
+      "duration": 3,
+      "label": "站姿/姿态",
+      "lighting": "场景主光",
+      "movement": "固定",
+      "shot": "中景"
+    }
+  },
+  "emotions": {
+    "倦": "疲惫",
+    "傲": "傲然",
+    "冷": "冷峻",
+    "哭": "哭意",
+    "喜": "欣喜",
+    "坚定": "坚定",
+    "怒": "愤怒",
+    "悲": "悲伤",
+    "惊": "惊讶",
+    "惧": "恐惧",
+    "温柔": "温柔",
+    "疑": "疑惑",
+    "笑": "笑意",
+    "蔑": "轻蔑"
+  },
+  "en_terms": {
+    "camera": {
+      "仰拍": "low angle",
+      "低角度": "low angle",
+      "俯拍": "high angle",
+      "平拍": "eye-level",
+      "斜角": "Dutch angle",
+      "过肩": "over-the-shoulder",
+      "顶拍": "top-down",
+      "高角度": "high angle",
+      "背面": "rear view",
+      "侧面": "profile view"
+    },
+    "lighting": {
+      "丁达尔光束": "volumetric god rays",
+      "伦勃朗光": "Rembrandt lighting",
+      "体积光": "volumetric light",
+      "侧逆光": "side-backlight",
+      "冷白光": "cold white light",
+      "场景主光": "key light of the scene",
+      "明暗对比": "high-contrast chiaroscuro",
+      "暖黄光": "warm amber light",
+      "柔光漫射": "soft diffused light",
+      "轮廓光": "rim light",
+      "逆光": "backlight",
+      "霓虹": "neon glow"
+    },
+    "movement": {
+      "升降": "crane up and down",
+      "固定": "static shot",
+      "定格": "freeze frame",
+      "慢动作": "slow motion",
+      "慢推": "slow push in",
+      "手持抖动": "handheld",
+      "拉": "pull out",
+      "推": "push in",
+      "摇": "pan",
+      "环绕": "orbit",
+      "甩镜": "whip pan",
+      "移": "tracking shot",
+      "跟拍": "follow shot",
+      "推镜": "push in"
+    },
+    "shot": {
+      "上帝视角": "god's-eye view",
+      "中全景": "full shot",
+      "中景": "medium full shot",
+      "中近景": "medium shot",
+      "主观视角": "POV shot",
+      "全景": "wide shot",
+      "特写": "close-up",
+      "航拍": "aerial shot",
+      "近景": "medium close-up",
+      "远景": "extreme wide shot"
+    }
+  },
+  "meta": {
+    "name": "action-prompt-generator verb lexicon",
+    "note": "自有词库：动词按动作类分组，每词一类一英文释义；只作生成器的查表依据，不复制任何第三方技能正文。未命中词走通用类，不自造术语。",
+    "version": "1.0.0"
+  },
+  "nouns_en": {
+    "万军": "a vast army",
+    "侧脸": "profile",
+    "全景": "wide view",
+    "剑": "sword",
+    "片名": "title card",
+    "背影": "back view",
+    "能量": "energy",
+    "脚下": "beneath his feet",
+    "蓝色能量": "blue energy",
+    "铁剑": "iron sword",
+    "长老": "an elder",
+    "阵前": "before the battle formation",
+    "阵纹": "formation runes",
+    "黑场": "black screen",
+    "横贯": "sweeps across",
+    "蓝色": "blue"
+  },
+  "verbs": {
+    "亮起": {
+      "c": "env",
+      "en": "lights up"
+    },
+    "低头": {
+      "c": "head",
+      "en": "lowers his head"
+    },
+    "低语": {
+      "c": "dialogue",
+      "en": "whispers"
+    },
+    "侧耳": {
+      "c": "head",
+      "en": "listens intently"
+    },
+    "侧踢": {
+      "c": "fight",
+      "en": "side-kicks"
+    },
+    "侧身": {
+      "c": "move",
+      "en": "turns sideways"
+    },
+    "俯身": {
+      "c": "move",
+      "en": "bends down"
+    },
+    "倚靠": {
+      "c": "move",
+      "en": "leans against"
+    },
+    "冲": {
+      "c": "move",
+      "en": "charges"
+    },
+    "冲击": {
+      "c": "spell",
+      "en": "blasts outward"
+    },
+    "冷笑": {
+      "c": "head",
+      "en": "smirks coldly"
+    },
+    "凌空跃起": {
+      "c": "move",
+      "en": "leaps into the air"
+    },
+    "凝结": {
+      "c": "spell",
+      "en": "condenses"
+    },
+    "凝聚": {
+      "c": "spell",
+      "en": "gathers energy"
+    },
+    "出拳": {
+      "c": "fight",
+      "en": "punches"
+    },
+    "刺": {
+      "c": "fight",
+      "en": "stabs"
+    },
+    "剑气": {
+      "c": "fight",
+      "en": "sword energy"
+    },
+    "劈": {
+      "c": "fight",
+      "en": "chops down"
+    },
+    "劈砍": {
+      "c": "hand",
+      "en": "slashes down"
+    },
+    "劈落": {
+      "c": "spell",
+      "en": "crashes down"
+    },
+    "勾拳": {
+      "c": "fight",
+      "en": "throws a hook punch"
+    },
+    "半跪": {
+      "c": "stance",
+      "en": "kneels on one knee"
+    },
+    "发光": {
+      "c": "env",
+      "en": "glows"
+    },
+    "叹道": {
+      "c": "dialogue",
+      "en": "sighs"
+    },
+    "后退": {
+      "c": "move",
+      "en": "steps back"
+    },
+    "呼啸": {
+      "c": "env",
+      "en": "howls"
+    },
+    "咬牙": {
+      "c": "head",
+      "en": "grits his teeth"
+    },
+    "喊": {
+      "c": "dialogue",
+      "en": "shouts"
+    },
+    "喝": {
+      "c": "dialogue",
+      "en": "barks"
+    },
+    "喷涌": {
+      "c": "spell",
+      "en": "erupts"
+    },
+    "回眸": {
+      "c": "head",
+      "en": "looks back over his shoulder"
+    },
+    "垂眸": {
+      "c": "head",
+      "en": "lowers his gaze"
+    },
+    "大笑": {
+      "c": "head",
+      "en": "laughs out loud"
+    },
+    "封印": {
+      "c": "spell",
+      "en": "seals"
+    },
+    "崩裂": {
+      "c": "env",
+      "en": "cracks apart"
+    },
+    "引动": {
+      "c": "spell",
+      "en": "channels"
+    },
+    "张口": {
+      "c": "head",
+      "en": "opens his mouth"
+    },
+    "弥漫": {
+      "c": "env",
+      "en": "spreads through the air"
+    },
+    "弯腰": {
+      "c": "move",
+      "en": "bows low"
+    },
+    "微笑": {
+      "c": "head",
+      "en": "smiles faintly"
+    },
+    "成型": {
+      "c": "spell",
+      "en": "takes form"
+    },
+    "扑": {
+      "c": "move",
+      "en": "lunges"
+    },
+    "执": {
+      "c": "hand",
+      "en": "holds"
+    },
+    "抚额": {
+      "c": "hand",
+      "en": "presses a hand to his forehead"
+    },
+    "抬头": {
+      "c": "head",
+      "en": "lifts his head"
+    },
+    "抬手": {
+      "c": "hand",
+      "en": "raises a hand"
+    },
+    "抱臂": {
+      "c": "hand",
+      "en": "folds his arms"
+    },
+    "抿唇": {
+      "c": "head",
+      "en": "presses his lips together"
+    },
+    "拍": {
+      "c": "hand",
+      "en": "pats"
+    },
+    "拔剑": {
+      "c": "hand",
+      "en": "draws his sword"
+    },
+    "指": {
+      "c": "hand",
+      "en": "points at"
+    },
+    "挑": {
+      "c": "fight",
+      "en": "flicks upward"
+    },
+    "挑眉": {
+      "c": "head",
+      "en": "raises an eyebrow"
+    },
+    "挠头": {
+      "c": "hand",
+      "en": "scratches his head"
+    },
+    "挥剑": {
+      "c": "hand",
+      "en": "swings his sword"
+    },
+    "挥拳": {
+      "c": "fight",
+      "en": "throws a punch"
+    },
+    "捂嘴": {
+      "c": "hand",
+      "en": "covers his mouth"
+    },
+    "接": {
+      "c": "hand",
+      "en": "takes"
+    },
+    "推门": {
+      "c": "hand",
+      "en": "pushes the door open"
+    },
+    "掩唇": {
+      "c": "hand",
+      "en": "covers his mouth with a hand"
+    },
+    "提": {
+      "c": "hand",
+      "en": "lifts"
+    },
+    "握": {
+      "c": "hand",
+      "en": "grips"
+    },
+    "握拳": {
+      "c": "hand",
+      "en": "clenches a fist"
+    },
+    "摇头": {
+      "c": "head",
+      "en": "shakes his head"
+    },
+    "摊手": {
+      "c": "hand",
+      "en": "spreads his hands"
+    },
+    "摸头": {
+      "c": "hand",
+      "en": "ruffles hair"
+    },
+    "撑起": {
+      "c": "spell",
+      "en": "raises a shield"
+    },
+    "撤步": {
+      "c": "move",
+      "en": "retreats a step"
+    },
+    "攥拳": {
+      "c": "hand",
+      "en": "clenches a fist"
+    },
+    "收剑回鞘": {
+      "c": "fight",
+      "en": "sheathes his sword"
+    },
+    "斩": {
+      "c": "fight",
+      "en": "slashes"
+    },
+    "旋身": {
+      "c": "move",
+      "en": "spins around"
+    },
+    "旋身劈砍": {
+      "c": "fight",
+      "en": "spins and slashes"
+    },
+    "显形": {
+      "c": "spell",
+      "en": "materializes"
+    },
+    "松开": {
+      "c": "hand",
+      "en": "releases"
+    },
+    "格挡": {
+      "c": "hand",
+      "en": "parries"
+    },
+    "格挡卸力": {
+      "c": "fight",
+      "en": "parries and deflects"
+    },
+    "横扫": {
+      "c": "fight",
+      "en": "sweeps"
+    },
+    "横斩": {
+      "c": "hand",
+      "en": "slashes sideways"
+    },
+    "正蹬": {
+      "c": "fight",
+      "en": "front-kicks"
+    },
+    "汇聚": {
+      "c": "spell",
+      "en": "converges"
+    },
+    "浮现": {
+      "c": "env",
+      "en": "emerges"
+    },
+    "消散": {
+      "c": "spell",
+      "en": "dissipates"
+    },
+    "炸裂": {
+      "c": "spell",
+      "en": "explodes"
+    },
+    "点": {
+      "c": "hand",
+      "en": "points"
+    },
+    "点头": {
+      "c": "head",
+      "en": "nods"
+    },
+    "熄灭": {
+      "c": "env",
+      "en": "goes out"
+    },
+    "牙关紧咬": {
+      "c": "head",
+      "en": "jaw clenched"
+    },
+    "疾步": {
+      "c": "move",
+      "en": "strides quickly"
+    },
+    "皱眉": {
+      "c": "head",
+      "en": "frowns"
+    },
+    "盘坐": {
+      "c": "stance",
+      "en": "sits cross-legged"
+    },
+    "眯眼": {
+      "c": "head",
+      "en": "narrows his eyes"
+    },
+    "睁眼": {
+      "c": "head",
+      "en": "opens his eyes"
+    },
+    "瞪眼": {
+      "c": "head",
+      "en": "stares wide-eyed"
+    },
+    "破空": {
+      "c": "spell",
+      "en": "tears through the air"
+    },
+    "祭出": {
+      "c": "spell",
+      "en": "summons forth"
+    },
+    "突刺": {
+      "c": "hand",
+      "en": "thrusts forward"
+    },
+    "站立": {
+      "c": "stance",
+      "en": "stands"
+    },
+    "站起": {
+      "c": "move",
+      "en": "stands up"
+    },
+    "端坐": {
+      "c": "stance",
+      "en": "sits upright"
+    },
+    "答": {
+      "c": "dialogue",
+      "en": "answers"
+    },
+    "结印": {
+      "c": "spell",
+      "en": "forms a hand seal"
+    },
+    "绕剑花": {
+      "c": "fight",
+      "en": "flourishes his sword"
+    },
+    "缓步": {
+      "c": "move",
+      "en": "walks slowly"
+    },
+    "翻涌": {
+      "c": "env",
+      "en": "surges"
+    },
+    "翻滚": {
+      "c": "move",
+      "en": "rolls"
+    },
+    "肘击": {
+      "c": "fight",
+      "en": "elbow-strikes"
+    },
+    "膝顶": {
+      "c": "fight",
+      "en": "knee-strikes"
+    },
+    "说": {
+      "c": "dialogue",
+      "en": "says"
+    },
+    "负手": {
+      "c": "stance",
+      "en": "stands with hands behind his back"
+    },
+    "走": {
+      "c": "move",
+      "en": "walks"
+    },
+    "起身": {
+      "c": "move",
+      "en": "rises to his feet"
+    },
+    "跃": {
+      "c": "move",
+      "en": "leaps"
+    },
+    "跑": {
+      "c": "move",
+      "en": "runs"
+    },
+    "跪地": {
+      "c": "stance",
+      "en": "kneels"
+    },
+    "跳": {
+      "c": "move",
+      "en": "jumps"
+    },
+    "踉跄": {
+      "c": "move",
+      "en": "staggers"
+    },
+    "踏步": {
+      "c": "move",
+      "en": "steps forward"
+    },
+    "踱步": {
+      "c": "move",
+      "en": "paces"
+    },
+    "蹲下": {
+      "c": "move",
+      "en": "crouches"
+    },
+    "躺倒": {
+      "c": "stance",
+      "en": "lies down"
+    },
+    "转身": {
+      "c": "move",
+      "en": "turns around"
+    },
+    "递": {
+      "c": "hand",
+      "en": "hands over"
+    },
+    "逼近": {
+      "c": "move",
+      "en": "closes in"
+    },
+    "锁技": {
+      "c": "fight",
+      "en": "locks his opponent"
+    },
+    "闪身": {
+      "c": "move",
+      "en": "sidesteps in a blur"
+    },
+    "闭目": {
+      "c": "head",
+      "en": "closes his eyes"
+    },
+    "问": {
+      "c": "dialogue",
+      "en": "asks"
+    },
+    "震颤": {
+      "c": "env",
+      "en": "trembles"
+    },
+    "顿住": {
+      "c": "move",
+      "en": "freezes mid-step"
+    },
+    "飘落": {
+      "c": "env",
+      "en": "drifts down"
+    },
+    "飞奔": {
+      "c": "move",
+      "en": "sprints"
+    },
+    "列阵": {
+      "c": "env",
+      "en": "forms ranks"
+    },
+    "列队": {
+      "c": "env",
+      "en": "lines up in formation"
+    },
+    "对峙": {
+      "c": "stance",
+      "en": "faces off against"
+    },
+    "对视": {
+      "c": "head",
+      "en": "locks eyes with"
+    },
+    "横贯": {
+      "c": "fight",
+      "en": "sweeps across"
+    }
+  }
+}

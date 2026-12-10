@@ -1,0 +1,21 @@
+# Render 部署配置（免费档）· 未部署，仅备料
+#
+# 用法（须 REN 操作，见 docs/hosting-comparison.md）：
+#   1. 本仓库已在 GitHub（dreamforge-studio/action-prompts-mcp）；
+#   2. Render 新建 Web Service → 连该仓库 → Render 会自动识别本文件部署。
+#
+# 注意：
+# - plan: free（$0，512MB，15 分钟无流量休眠，唤醒约 1 分钟）。
+# - 未设 healthCheckPath：本服务只在 POST /mcp 上应答 MCP initialize，
+#   GET / 与 GET /mcp 均不返回 200；设 HTTP 健康检查会误判不健康。
+#   Render 未设 healthCheckPath 时默认做 TCP 端口检查，部署能过。
+#   如 Render 将来强制要求 HTTP 健康检查，再给 server.py 加 GET /health 端点。
+# - 构建上下文：仓库根目录（自包含，Dockerfile 在仓库根）。
+
+services:
+  - type: web
+    name: action-prompts
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    # 不设 healthCheckPath，见上。
